@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Container With Most Water - Visualization</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  </head>
+  <body>
+    <h1>Container With Most Water (LeetCode 11)</h1>
+    <p>Goal: Find two lines that form a container holding the most water.</p>
+
+    <div class="container" id="chart-container">
+      <div id="water-fill"></div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-next" onclick="nextStep()">Next Step</button>
+      <button class="reset" onclick="resetSim()">Reset</button>
+    </div>
+
+    <div class="info-panel">
+      <div class="explanation" id="expl-text">
+        Click "Next Step" to start the Two-Pointer approach.
+      </div>
+      <div class="stats">
+        <div>
+          Current Width: <span id="stat-width" class="highlight">0</span>
+        </div>
+        <div>
+          Limiting Height: <span id="stat-height" class="highlight">0</span>
+        </div>
+        <div>Current Area: <span id="stat-area" class="highlight">0</span></div>
+        <div>
+          <strong
+            >Max Area Found:
+            <span id="stat-max" class="highlight" style="color: #dc2626"
+              >0</span
+            ></strong
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="code-box">
+      <pre>
+// C Solution
+int maxArea(int* height, int heightSize) {
+    int left = 0;
+    int right = heightSize - 1;
+    int max_area = 0;
+
+    while (left < right) {
+        // 1. Calculate dimensions
+        int width = right - left;
+        
+        // Find shorter line (water spills over the shorter one)
+        int h = height[left] < height[right] ? height[left] : height[right];
+        
+        int current_area = width * h;
+
+        // 2. Update maximum
+        if (current_area > max_area) {
+            max_area = current_area;
+        }
+
+        // 3. Move the pointer of the shorter line inward
+        // (Attempting to find a taller line to compensate for lost width)
+        if (height[left] < height[right]) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+    return max_area;
+}
+</pre
+      >
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
